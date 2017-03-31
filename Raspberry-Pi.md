@@ -1,3 +1,6 @@
+## Raspberry Pi 3
+We are using the Raspberyr Pi 3 to run most of the code here. We decided to use this Pi version because of it's integrated Wi-Fi and Bluetooth Modules.
+
 ## Raspbian Version
 We are using Raspbian Jessie with Pixel to develop the app.
 * Version: March 2017

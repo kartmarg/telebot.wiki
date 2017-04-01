@@ -9,3 +9,5 @@ We are using the [Waveshare 10.1 HDMI Screen](http://www.waveshare.com/10.1inch-
 hdmi_group=2
 hdmi_mode=87
 hdmi_cvt 1280 800 60 6 0 0 0`
+* Turn on the screen using the On/Off switch.
+* Turn on the Raspberry Pi.

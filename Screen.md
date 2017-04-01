@@ -1,0 +1,1 @@
+We are using the [Waveshare 10.1 HDMI Screen](http://www.waveshare.com/10.1inch-hdmi-lcd-b-with-case.htm) to provide our Raspberry Pi with a visual interface. Assembly/settings inscructions are in the [Waveshare webpage](http://www.waveshare.com/wiki/10.1inch_HDMI_LCD_(B)_(with_case)#Working_with_Raspberry_Pi).

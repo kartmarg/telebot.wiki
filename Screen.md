@@ -5,7 +5,7 @@ We are using the [Waveshare 10.1 HDMI Screen](http://www.waveshare.com/10.1inch-
 * Connect the power micro USB port on the screen to an external 5 V, 2.5 A, source.
 * Connect HDMI port on the screen to HDMI port on the Raspberry Pi.
 * In the Raspberry Pi "config.txt" file add the following lines:
-    max_usb_current=1
-    hdmi_group=2
-    hdmi_mode=87
-    hdmi_cvt 1280 800 60 6 0 0 0
+`max_usb_current=1`
+`hdmi_group=2`
+`hdmi_mode=87`
+`hdmi_cvt 1280 800 60 6 0 0 0`

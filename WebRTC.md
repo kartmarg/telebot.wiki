@@ -8,5 +8,69 @@ The `getUserMedia()` method takes three parameters:
 * A success callback which, if called, is passed a MediaStream.
 * A failure callback which, if called, is passed an error object.
 
+In Chrome or Opera, the `URL.createObjectURL()` method converts a MediaStream to a Blob URL which can be set as the `src` of a video element. (In Firefox and Opera, the <src> of the video can be set from the stream itself.) 
+
+Meanwhile in **Chromium**-based apps (such as the one implemented in the Telebot project) and extensions can also incorporate getUserMedia. Adding audioCapture and/or videoCapture permissions to the manifest enables permission to be requested and granted only once, on installation. Thereafter the user is not asked for permission for camera or microphone access. Likewise on pages using HTTPS: permission only has to be granted once for for `getUserMedia()`. First time around, an Always Allow button is displayed in the browser's [infobar](http://dev.chromium.org/user-experience/infobars).
 
 [Source](https://www.html5rocks.com/en/tutorials/webrtc/basics/#simpleRTCPeerConnectionExample)
+
+## Signaling
+WebRTC uses RTCPeerConnection to communicate streaming data between browsers (aka peers), but also needs a mechanism to coordinate communication and to send control messages, a process known as signaling. Signaling methods and protocols are not specified by WebRTC: signaling is **not** part of the RTCPeerConnection API. Any duplex (two-way) communication protocol will work for WebRTC's RTCPeerConnection.
+
+Signaling is used to exchange three types of information:
+* Session control messages: to initialize or close communication and report errors.
+* Network configuration: to the outside world, what's my computer's IP address and port?
+* Media capabilities: what codecs and resolutions can be handled by my browser and the browser it wants to communicate with?
+
+There's a nice [video](https://youtu.be/kM2EFWpTWc8) by Ericcson Labs over in YouTube, explaining how this works.
+
+[Source](https://www.html5rocks.com/en/tutorials/webrtc/basics/#simpleRTCPeerConnectionExample)
+[Source](https://www.ericsson.com/research-blog/context-aware-communication/beyond-html5-peer-peer-conversational-video/)
+
+## Peer to peer communication
+RTCPeerConnection is the WebRTC component that handles stable and efficient communication of streaming data between peers.
+
+![WebRTC Architecture](https://www.html5rocks.com/en/tutorials/webrtc/basics/webrtcArchitecture.png)
+
+From a JavaScript perspective, the main thing to understand from this diagram is that RTCPeerConnection shields web developers from the myriad complexities that lurk beneath. The codecs and protocols used by WebRTC do a huge amount of work to make real-time communication possible, even over unreliable networks
+
+[Source](https://www.html5rocks.com/en/tutorials/webrtc/basics/#simpleRTCPeerConnectionExample)
+
+### Peer to peer without servers
+In this example, `pc1` represents the local peer (caller) and `pc2` represents the remote peer (callee).
+
+**Caller**
+
+Create a new RTCPeerConnection and add the stream from getUserMedia():
+```
+// servers is an optional config file (see TURN and STUN discussion below)
+pc1 = new webkitRTCPeerConnection(servers);
+// ...
+pc1.addStream(localStream);
+```
+
+Create an offer and set it as the local description for pc1 and as the remote description for pc2. This can be done directly in the code without using signaling, because both caller and callee are on the same page:
+```
+pc1.createOffer(gotDescription1);
+//...
+function gotDescription1(desc){
+  pc1.setLocalDescription(desc);
+  trace("Offer from pc1 \n" + desc.sdp);
+  pc2.setRemoteDescription(desc);
+  pc2.createAnswer(gotDescription2);
+}
+```
+
+**Callee**
+
+Create pc2 and, when the stream from pc1 is added, display it in a video element:
+```
+pc2 = new webkitRTCPeerConnection(servers);
+pc2.onaddstream = gotRemoteStream;
+//...
+function gotRemoteStream(e){
+  vid2.src = URL.createObjectURL(e.stream);
+}
+```
+
+### RTCPeerConnection plus servers

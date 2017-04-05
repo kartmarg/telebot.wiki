@@ -74,3 +74,4 @@ function gotRemoteStream(e){
 ```
 
 ### RTCPeerConnection plus servers
+ICE protocol. STUN Servers.

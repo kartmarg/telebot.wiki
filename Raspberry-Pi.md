@@ -10,7 +10,7 @@ We are using Raspbian Jessie with Pixel to develop the app.
 * Source: Open-source distributed by Raspberry Pi Organization
 
 ## Kivy Installation
-We just followed the instructions over at the [Kivy homepage]() and installed it correctly, after some issues. Write the following into the RPi's terminal after ensuring you have a working internet connection.
+We just followed the instructions over at the [Kivy homepage](https://kivy.org/docs/installation/installation-rpi.html) and installed it correctly, after some issues. Write the following into the RPi's terminal after ensuring you have a working internet connection.
 
 ```
 sudo apt-get update
@@ -24,3 +24,6 @@ sudo pip install -I Cython==0.23
 sudo apt-get install libgles2-mesa-dev
 sudo pip install git+https://github.com/kivy/kivy.git@master
 ```
+
+Issues:
+- Didn't install Kivy correctly so we started everything again following the instructions minutely. We believe the problem was when running ```sudo apt-get update``` the RPi didn't download everything correctly.

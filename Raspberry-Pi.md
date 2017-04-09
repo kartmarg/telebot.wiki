@@ -10,3 +10,17 @@ We are using Raspbian Jessie with Pixel to develop the app.
 * Source: Open-source distributed by Raspberry Pi Organization
 
 ## Kivy Installation
+We just followed the instructions over at the [Kivy homepage]() and installed it correctly, after some issues. Write the following into the RPi's terminal after ensuring you have a working internet connection.
+
+'''
+sudo apt-get update
+sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+   pkg-config libgl1-mesa-dev libgles2-mesa-dev \
+   python-setuptools libgstreamer1.0-dev git-core \
+   gstreamer1.0-plugins-{bad,base,good,ugly} \
+   gstreamer1.0-{omx,alsa} python-dev libmtdev-dev \
+   xclip
+sudo pip install -I Cython==0.23
+sudo apt-get install libgles2-mesa-dev
+sudo pip install git+https://github.com/kivy/kivy.git@master
+'''

@@ -27,3 +27,8 @@ sudo pip install git+https://github.com/kivy/kivy.git@master
 
 Issues:
 - Didn't install Kivy correctly so we started everything again following the instructions minutely. We believe the problem was when running ```sudo apt-get update``` the RPi didn't download everything correctly.
+
+##Audio:
+```
+sudo amixer cset numid=3 1
+```
